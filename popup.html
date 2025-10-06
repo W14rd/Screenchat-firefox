@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+						scrollbar-width: thin !important;
+						scrollbar-color: #333 transparent !important;
+        }
+        
+        body {
+            width: 300px;
+            min-height: 400px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 14px;
+            color: #333;
+            background: #ffffff;
+            padding: 0;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #65ca4b 0%, #44b727 90%);
+            color: white;
+            padding: 16px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .extension-toggle {
+            margin-bottom: 25px;
+        }
+        
+        .extension-off {
+            opacity: 0.7;
+        }
+        
+        .extension-off #powerButton {
+            opacity: 0.6;
+            filter: grayscale(50%);
+        }
+        
+        .any-button {
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .any-button:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            display:
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0060df;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', monospace;
+        }
+        
+        .form-group .help-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .save-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+        
+        .save-btn:hover {
+            background: #45a049;
+        }
+        
+        .save-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .instructions {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .instructions h3 {
+            color: #1976d2;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .instructions ol {
+            font-size: 12px;
+            color: #666;
+            padding-left: 18px;
+        }
+        
+        .instructions li {
+            margin-bottom: 4px;
+        }
+        
+        .footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e1e5e9;
+            background: #f8f9fa;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .api-key-input {
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .no-style {
+          background: none !important;
+          border: none !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          font: inherit !important;
+          color: inherit !important;
+          outline: none !important;
+          box-shadow: none !important;
+          appearance: none !important;
+          cursor: default !important;
+          text-align: inherit !important;
+        }
+
+        .agreement {
+            display: none
+        }
+
+				.form-group .mode-group label {
+					display: flex;
+					align-items: center;
+					gap: 5px;
+					font-size: 14px;
+					margin: 0;
+					padding: 0;
+				}
+
+				.form-group .mode-group input[type="radio"] {
+					display: none;
+				}
+
+				.form-group .mode-group label {
+					background-color: #e9ecef;
+					color: #666;
+					padding: 8px 16px;
+					border: 1px solid #ccc;
+					border-radius: 4px;
+					cursor: pointer;
+					transition: background-color 0.3s;
+					white-space: nowrap;
+				}
+
+				.form-group .mode-group input[type="radio"]:checked + label {
+					background-color: #79ed88;
+					color: #000;
+					font-weight: bold;
+				}
+
+				input[type="password"]:autofill {
+					background-color: green !important; 
+					-webkit-box-shadow: 0 0 0 30px green inset !important;
+					box-shadow: 0 0 0 30px white inset !important;
+				}
+
+				.form-group .mode-group {
+					display: flex;
+					gap: 0;
+					justify-content: space-between;
+					border-radius: 4px;
+					overflow: hidden;
+				}
+
+				.form-group .mode-group label:first-child {
+					border-top-right-radius: 0;
+					border-bottom-right-radius: 0;
+					border-right: none;
+				}
+
+				.form-group .mode-group label:last-child {
+					border-top-left-radius: 0;
+					border-bottom-left-radius: 0;
+					border-left: none;
+				}
+
+				.form-group .mode-group label:hover {
+					background-color: #d3d9df;
+				}
+
+				.model-selector {
+					background: #f8f9fa !important;
+					border: 1px solid #333 !important;
+					border-radius: 6px !important;
+					padding: 4px 8px !important;
+					font-size: 12px !important;
+					color: #333 !important;
+					cursor: pointer !important;
+					outline: none !important;
+					font-family: inherit !important;
+					max-width: 135px !important;
+					margin-left: 10px !important;
+				}
+
+				.model-selector:hover {
+					border-color: #222 !important;
+					background: #e9ecef !important;
+				}
+
+				.model-selector:focus {
+					border-color: #222 !important;
+					box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.2) !important;
+				}
+
+
+				body::-webkit-scrollbar {
+					width: 8px !important;
+					height: 8px !important;
+				}
+
+				body::-webkit-scrollbar-track {
+					background: transparent !important;
+				}
+
+				body::-webkit-scrollbar-thumb {
+					background: #222 !important;
+					border-radius: 4px !important;
+					border: none !important;
+				}
+
+				body::-webkit-scrollbar-thumb:hover {
+					background: #333 !important;
+				}
+
+
+    </style>
+</head>
+<body id="body">
+    <div id="header" class="header">
+        <h1>Screenchat</h1>
+        <p>In-browser screenshots tool</p>
+    </div>
+    <div class='content' id='content2'>By installing and using this addon, you agree to our <a href="https://github.com/W14rd/Screenchat-firefox/blob/main/Privacypolicy.md" alt="Screenchat Privacy Policy">Privacy Policy</a>. Re-open the extension after accepting.<br><br></div>
+    <div id="content" class="content">
+        <div class="extension-toggle" id="extensionToggle">
+            <div style="display: flex; align-items: center; gap: 15px; padding: 20px; background: #f8f9fa; border-radius: 8px; margin-bottom: 25px; border: 2px solid #e9ecef;">
+                <img src="shut.png" class="any-button" alt="Power" id="powerToggle" title="Turn add-on on/off">
+                <div style="flex: 1;">
+                    <strong id="extensionStatus" style="font-size: 16px; display: block; margin-bottom: 4px;">Extension off</strong>
+                    <div style="font-size: 13px; color: #666;" id="extensionStatusText">Click power button to activate</div>
+                </div>
+                <div id="statusIndicator" style="width: 12px; height: 12px; border-radius: 50%; background: #dc3545; margin-left: auto;"></div>
+            </div>
+        </div>
+        <div id="errorMessage" class="error-message hidden"></div>
+        <form id="configForm">
+					<div class="form-group hotkey-group">
+						<div>
+						  <label for="hotkeyInput">Hotkey:</label>
+						  <input type="text" id="hotkeyInput" placeholder="Enter hotkey">
+						</div>
+						<button type="button" id="bindButton" style='display:none'>Bind</button>
+					</div>
+					<div class="form-group">
+						<label>Mode:</label>
+						<div class="mode-group">
+						  <input type="radio" id="modeCopy" name="mode" value="copy"><label for="modeCopy"><img src="copy.png" alt="Copy" class="any-button" id="" title="Copy to clipboard"></label>
+						  <input type="radio" id="modeDownload" name="mode" value="download"><label for="modeDownload"><img src="download.png" alt="Download" class="any-button" id="" title="Download"></label> 
+						  <input type="radio" id="modeScan" name="mode" value="scan" checked><label for="modeScan"><img src="scan.png" alt="AI Scan" class="any-button" id="" title="Send to AI"></label>
+						</div>
+					</div>
+					<div class="form-group">
+						<input type="text" id="systemPrompt" placeholder="Initial prompt">
+		        <div class="help-text">
+		          Customize how LLM processes initial screenshot
+		        </div>
+					</div>
+					<div class="form-group" style="display: inline-block">
+						<select id="apiProvider">
+						  <option id="providergroq" value="groq" selected>Groq</option>
+						  <option id="provideropenrouter" value="openrouter">OpenRouter</option>
+						</select>
+						<select class="model-selector" type="text" id="modelChoice"></select>
+		        <div class="help-text" id='modelText'>Some models may not support image prompts</div>
+					</div>
+					<div class="form-group">
+						<label for="apiKey">API key:</label>
+						<input type="password" id="apiKey" autocomplete="off" placeholder="sk-or-v1-xxxxxxxxxx...">
+		        <div class="help-text" id='apiText'></div>
+					</div>
+        </form>
+    </div>
+    
+    <div id="footer" class="footer">
+        Source code: <a href='https://www.github.com/W14rd/Screenchat-firefox'>github.com/W14rd/Screenchat-firefox</a>. Contact: <a href="https://x.com/W14rd">@W14rd</a> on X
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
